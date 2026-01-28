@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Namaz Vakitleri - Gelişmiş Versiyon</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Günlük namaz vakitleri, kıble pusulası ve zikir sayacı">
+    <meta name="theme-color" content="#d4af37">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Namaz Vakti">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-192.png">
+    <link rel="shortcut icon" href="icon-192.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Arka plan efektleri -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+    
+    <div class="container">
+        <!-- Üst menü -->
+        <nav class="top-nav">
+            <div class="nav-item" id="settingsBtn">
+                <span class="icon">⚙️</span>
+                <span>Ayarlar</span>
+            </div>
+            <div class="nav-item" id="locationBtn">
+                <span class="icon">📍</span>
+                <span>Konum</span>
+            </div>
+            <div class="nav-item" id="notificationBtn">
+                <span class="icon">🔔</span>
+                <span>Bildirimler</span>
+            </div>
+        </nav>
+
+        <!-- Header -->
+        <header>
+            <div class="header-ornament"></div>
+            <h1>نماز وقتی</h1>
+            <h2>Namaz Vakitleri</h2>
+            <div class="location-display">
+                <span class="location-icon">📍</span>
+                <span id="currentLocation">Demirtaş, Bursa</span>
+            </div>
+            <div class="header-ornament bottom"></div>
+        </header>
+
+        <!-- Tarih ve Saat Kartı -->
+        <div class="datetime-card">
+            <div class="current-time-section">
+                <div class="digital-clock" id="digitalClock">00:00:00</div>
+                <div class="date-section">
+                    <div class="gregorian-date" id="gregorianDate"></div>
+                    <div class="hijri-date" id="hijriDate"></div>
+                </div>
+            </div>
+            <div class="next-prayer-info">
+                <div class="next-prayer-label">Bir Sonraki Vakit</div>
+                <div class="next-prayer-name" id="nextPrayerName">-</div>
+                <div class="countdown" id="countdown">-</div>
+            </div>
+        </div>
+
+        <!-- Namaz Vakitleri Grid -->
+        <div class="prayer-times-grid" id="prayerTimesGrid">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Namaz vakitleri yükleniyor...</p>
+            </div>
+        </div>
+
+        <!-- İstatistikler -->
+        <div class="statistics-section">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="prayedToday">0/5</div>
+                    <div class="stat-label">Bugün Kılınan</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="streak">0</div>
+                    <div class="stat-label">Gün Serisi</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="monthlyStats">0%</div>
+                    <div class="stat-label">Aylık Oran</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Qibla Pusulası -->
+        <div class="qibla-section">
+            <h3>🧭 Kıble Yönü</h3>
+            <div class="compass-container">
+                <div class="compass" id="compass">
+                    <div class="compass-needle"></div>
+                    <div class="compass-center"></div>
+                    <div class="compass-directions">
+                        <span class="direction north">K</span>
+                        <span class="direction east">D</span>
+                        <span class="direction south">G</span>
+                        <span class="direction west">B</span>
+                    </div>
+                </div>
+                <div class="qibla-info" id="qiblaInfo">
+                    <div class="qibla-degree">0°</div>
+                    <div class="qibla-text">Kıble açısı hesaplanıyor...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dua ve Zikirler -->
+        <div class="dhikr-section">
+            <h3>📿 Günün Duası</h3>
+            <div class="dhikr-card">
+                <div class="dhikr-text-arabic" id="dhikrArabic">سُبْحَانَ اللهِ وَبِحَمْدِهِ</div>
+                <div class="dhikr-text-turkish" id="dhikrTurkish">Sübhanallahi ve bihamdih</div>
+                <div class="dhikr-meaning" id="dhikrMeaning">Allah'ı hamd ile tesbih ederim</div>
+                <button class="dhikr-counter" id="dhikrCounter">
+                    <span class="counter-value" id="counterValue">0</span>
+                    <span class="counter-label">Zikir Sayacı</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Ayarlar Modal -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>⚙️ Ayarlar</h3>
+                    <button class="close-btn" id="closeSettings">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="notificationsEnabled">
+                            <span>Ezan bildirimlerini aç</span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="darkModeToggle">
+                            <span>Karanlık tema</span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="autoLocationUpdate">
+                            <span>Otomatik konum güncelleme</span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label for="calculationMethod">Hesaplama Metodu:</label>
+                        <select id="calculationMethod">
+                            <option value="13">Türkiye Diyanet</option>
+                            <option value="2">İslami Dünya Birliği</option>
+                            <option value="3">Mısır Genel Otorite</option>
+                            <option value="4">Umm Al-Qura</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <p>🕌 Allah kabul eylesin</p>
+                <p class="footer-note">Vakitler yerel saate göredir • API: Aladhan</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- PWA Yükleme Butonu -->
+    <div id="installPrompt" class="install-prompt" style="display: none;">
+        <div class="install-prompt-content">
+            <div class="install-icon">📱</div>
+            <div class="install-text">
+                <h4>Ana Ekrana Ekle</h4>
+                <p>Bu uygulamayı ana ekranınıza ekleyerek uygulama gibi kullanın</p>
+            </div>
+            <div class="install-actions">
+                <button id="installBtn" class="install-btn">Ekle</button>
+                <button id="dismissBtn" class="dismiss-btn">Sonra</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="utils.js"></script>
+    <script src="storage.js"></script>
+    <script src="prayerTimes.js"></script>
+    <script src="qibla.js"></script>
+    <script src="notifications.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
